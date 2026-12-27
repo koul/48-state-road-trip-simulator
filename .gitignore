@@ -1,0 +1,7 @@
+/build/
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+/Route48.html
+/Route48-GitHub.zip

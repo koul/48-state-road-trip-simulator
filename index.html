@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="logo.svg" />
+    <title>Route48 · 48-State Road Trip Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="./" aria-label="Route48 home"
+        ><span data-i="route"></span>Route<b>48</b><sup>V2</sup></a
+      >
+      <nav>
+        <button id="help" aria-label="How it works">
+          <i data-i="circle-help"></i><span>How it works</span></button
+        ><em></em
+        ><button id="export" class="outline" aria-label="Export GPX">
+          <i data-i="download"></i><span>Export GPX</span></button
+        ><button id="share" class="blue">
+          <i data-i="share-2"></i>Share<span> route</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="atlas" aria-label="Interactive route map">
+        <canvas
+          id="map"
+          aria-label="Driving route through all 48 contiguous states"
+        ></canvas>
+        <button
+          class="float"
+          id="crossings"
+          aria-controls="picker"
+          aria-pressed="false"
+        >
+          <i data-i="route"></i><span id="crossLabel">1,203 crossings</span>
+        </button>
+        <button class="float" id="layers">
+          <i data-i="layers"></i><span>Terrain</span
+          ><i data-i="chevron-down"></i>
+        </button>
+        <div id="styles" class="float" hidden>
+          <button>Terrain</button><button>Outline</button>
+        </div>
+        <div class="tools">
+          <div class="float">
+            <button id="plus" aria-label="Zoom in" data-i="plus"></button
+            ><button id="minus" aria-label="Zoom out" data-i="minus"></button>
+          </div>
+          <button
+            class="float"
+            id="fit"
+            aria-label="Fit route"
+            data-i="maximize"
+          ></button>
+        </div>
+        <div id="player" class="float">
+          <button
+            id="play"
+            class="blue"
+            aria-label="Play route"
+            data-i="play"
+          ></button
+          ><b id="playLabel">Play route</b
+          ><input
+            id="progress"
+            aria-label="Trip progress"
+            type="range"
+            min="0"
+            max="10000"
+            value="0"
+          /><span id="count">0 / 48</span>
+        </div>
+        <div id="search" class="float" hidden aria-live="polite">
+          <strong></strong><small></small><output></output>
+          <div><span></span></div>
+        </div>
+        <button id="missing" class="float" hidden>
+          Dashed legs · Retry roads
+        </button>
+        <footer>
+          <a href="https://www.openstreetmap.org/copyright"
+            >© OpenStreetMap contributors</a
+          >
+          · OSRM · U.S. Census · Natural Earth
+        </footer>
+      </section>
+      <aside>
+        <section id="picker" hidden aria-label="Border crossing explorer">
+          <div class="pickTop">
+            <div class="pickTitle">
+              <h2>Border crossings</h2>
+              <button
+                id="exitPicker"
+                data-i="x"
+                aria-label="Back to planner"
+              ></button>
+            </div>
+            <p>
+              Pick a dot or search for a road. Choose either side to start your
+              trip.
+            </p>
+            <input
+              id="siteFilter"
+              type="search"
+              placeholder="Search states, roads or crossing #"
+              aria-label="Search crossings"
+              autocomplete="off"
+            />
+          </div>
+          <div id="siteCard" hidden>
+            <div class="pickTitle">
+              <b id="siteTitle"></b
+              ><button
+                id="clearSite"
+                data-i="x"
+                aria-label="Clear selected crossing"
+              ></button>
+            </div>
+            <small id="siteCoords"></small>
+            <div class="siteActions">
+              <button class="blue" id="sideA"></button
+              ><button class="blue" id="sideB"></button>
+            </div>
+            <small id="siteHint"></small>
+          </div>
+          <div class="pickTitle results">
+            <strong id="matchCount" aria-live="polite"></strong
+            ><button id="showAll">Show all</button>
+          </div>
+          <div id="siteRows" aria-label="Crossing results"></div>
+        </section>
+
+        <div class="hero">
+          <div>Road trip simulator</div>
+          <h1>The Lower 48</h1>
+        </div>
+        <div class="pad">
+          <section id="stats">
+            <div>
+              <small><i data-i="route"></i>Total distance</small
+              ><strong id="miles"></strong>
+            </div>
+            <div>
+              <small><i data-i="clock-3"></i>Drive time</small
+              ><strong id="time"></strong>
+            </div>
+          </section>
+          <form>
+            <div class="modes" role="group" aria-label="Optimize for">
+              <button id="times" type="button" aria-pressed="true">
+                Fastest time</button
+              ><button id="meters" type="button" aria-pressed="false">
+                Fewest miles
+              </button>
+            </div>
+            <div class="choices">
+              <label
+                ><small>Start state</small
+                ><select id="start" aria-label="Starting state"></select
+                ><i data-i="chevron-down"></i
+              ></label>
+              <label
+                ><small>End state</small
+                ><select id="end" aria-label="Ending state"></select
+                ><i data-i="chevron-down"></i
+              ></label>
+              <button
+                id="swap"
+                type="button"
+                title="Swap endpoints"
+                aria-label="Swap endpoints"
+                data-i="arrow-up-down"
+              ></button>
+            </div>
+            <select id="origin" aria-label="Starting point" hidden>
+              <option value="-1">California · Auto checkpoint</option>
+              <option value="48">Start near Floriston</option>
+              <option value="7">Start near Needles</option>
+            </select>
+            <button class="blue" id="run">
+              <i data-i="zap"></i>Optimize route
+            </button>
+          </form>
+        </div>
+        <div id="heading">
+          <h2>Itinerary</h2>
+          <button id="details">48 states</button>
+        </div>
+        <section id="list"></section>
+      </aside>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Close" data-i="x"></button>
+      <article></article>
+    </dialog>
+    <script src="icons.js"></script>
+    <script src="data.js"></script>
+    <script src="extra.js"></script>
+    <script src="solver.js"></script>
+    <script src="network.js"></script>
+    <script src="verified.js"></script>
+    <script src="crossings.js"></script>
+    <script src="coverage.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
