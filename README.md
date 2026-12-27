@@ -2,6 +2,8 @@
 
 **How few miles does it take to drive through all 48 contiguous US states?** Starting in California, Route48 found a 6,799-mile route with just 33 waypoints. The roads between those waypoints take you through the other 15 states.
 
+**[Download Route48 for desktop](https://github.com/koul/48-state-road-trip-simulator/raw/refs/heads/main/downloads/Route48.zip)** · Unzip and open `Route48.html` in your browser. The example routes work offline. Custom trips may require an internet connection.
+
 [Run locally](#run-locally) · [User guide](docs/user-guide.md) · [Rebuild the road network](v2/README.md) · [Regression tests](v2/tests.cjs)
 
 ![Route48 showing the 6,799-mile California to Maine route and its state-by-state itinerary](docs/screenshots/california.jpg)
